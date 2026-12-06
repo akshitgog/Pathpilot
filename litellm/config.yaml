@@ -1,0 +1,92 @@
+# ==============================================================================
+# PathPilot — Stateless LiteLLM Proxy Router Configuration
+# ==============================================================================
+# Runs in stateless single-worker mode (--num_workers 1) without DB/Redis
+# to stay well within Windows 16 GB RAM budgets.
+#
+# Routing priority for `mentor-chat`:
+#   1. Google Gemini (`gemini/gemini-3.5-flash-lite`) — Primary
+#   2. Groq (`groq/openai/gpt-oss-20b`)               — Fast backup
+#   3. Groq (`groq/qwen/qwen3.8-27b`)                 — Secondary Groq backup
+#   4. OpenRouter (`openrouter/free`)                 — Tertiary cloud (drop_params: true)
+#   5. Optional Local Ollama (`ollama_chat/qwen2.5:3b`) — Uncomment below if enabled
+#   6. FastAPI DeterministicMentorFallback            — Always-on zero-key fallback
+# ==============================================================================
+
+model_list:
+  - model_name: mentor-chat
+    litellm_params:
+      model: gemini/gemini-3.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+      timeout: 25
+      max_tokens: 1800
+    model_info:
+      id: primary-gemini-3-5-flash-lite
+
+  - model_name: mentor-groq-oss
+    litellm_params:
+      model: groq/openai/gpt-oss-20b
+      api_key: os.environ/GROQ_API_KEY
+      timeout: 20
+      max_tokens: 1800
+    model_info:
+      id: backup-groq-gpt-oss-20b
+
+  - model_name: mentor-groq-qwen
+    litellm_params:
+      model: groq/qwen/qwen3.8-27b
+      api_key: os.environ/GROQ_API_KEY
+      timeout: 20
+      max_tokens: 1800
+    model_info:
+      id: backup-groq-qwen3-8-27b
+
+  - model_name: mentor-openrouter
+    litellm_params:
+      model: openrouter/free
+      api_key: os.environ/OPENROUTER_API_KEY
+      drop_params: true
+      timeout: 25
+      max_tokens: 1800
+    model_info:
+      id: tertiary-openrouter-free
+
+  # Optional local Ollama model (CPU-friendly Q4_K_M on 16 GB RAM hosts).
+  # Uncomment this block (and add "mentor-ollama" to router_settings.fallbacks
+  # if desired) when running Ollama on the host or via `--profile local-ai`.
+  # Uses OLLAMA_API_BASE from docker-compose.yml / .env (defaults to
+  # http://host.docker.internal:11434; set http://ollama:11434 for `--profile local-ai`).
+  # - model_name: mentor-ollama
+  #   litellm_params:
+  #     model: ollama_chat/qwen2.5:3b
+  #     api_base: os.environ/OLLAMA_API_BASE
+  #     timeout: 45
+  #     max_tokens: 700
+  #   model_info:
+  #     id: local-ollama-qwen2-5-3b
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 1
+  timeout: 25
+  allowed_fails: 2
+  cooldown_time: 60
+  retry_after: 5
+  fallbacks:
+    - mentor-chat:
+        - mentor-groq-oss
+        - mentor-groq-qwen
+        - mentor-openrouter
+  context_window_fallbacks:
+    - mentor-chat:
+        - mentor-openrouter
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 25
+  num_retries: 1
+  set_verbose: false
+  json_logs: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

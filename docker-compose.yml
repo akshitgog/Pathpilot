@@ -1,0 +1,146 @@
+# ==============================================================================
+# PathPilot — Local-First Docker Compose Stack (Windows 16 GB RAM Optimized)
+# ==============================================================================
+# Core services (total container memory ceiling ~2.5 GB):
+#   - postgres : PostgreSQL 16 Alpine (512m limit)
+#   - litellm  : Stateless LiteLLM proxy, 1 worker (1024m limit)
+#   - backend  : FastAPI + SQLAlchemy 2.0 + Alembic + deterministic engine (512m limit)
+#   - frontend : React/Vite static bundle served by Nginx on port 3000 (512m limit)
+#
+# Optional local LLM profile (`--profile local-ai`):
+#   - ollama   : Containerized Ollama (or prefer native host Ollama on 16 GB RAM)
+#
+# Usage:
+#   cp .env.example .env
+#   docker compose up --build
+#   Frontend URL: http://localhost:3000  (Nginx proxies /api/* -> backend:8000)
+#   Backend API : http://localhost:8000/docs
+# ==============================================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pathpilot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pathpilot_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-pathpilot}
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - max_connections=50
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pathpilot} -d ${POSTGRES_DB:-pathpilot}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    mem_limit: 512m
+
+  litellm:
+    image: ghcr.io/berriai/litellm:latest
+    restart: unless-stopped
+    command:
+      - --config
+      - /app/config.yaml
+      - --port
+      - "4000"
+      - --num_workers
+      - "1"
+      - --max_requests_before_restart
+      - "5000"
+    volumes:
+      - ./litellm/config.yaml:/app/config.yaml:ro
+    ports:
+      - "4000:4000"
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-sk-pathpilot-local-master-key}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OLLAMA_API_BASE: ${OLLAMA_API_BASE:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    mem_limit: 1024m
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Startup runs backend/entrypoint.sh: alembic upgrade head -> seed_runner -> uvicorn
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://pathpilot:pathpilot_dev_password@postgres:5432/pathpilot}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-to-a-strong-random-secret-at-least-32-chars}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
+      CORS_ORIGINS: '${CORS_ORIGINS:-["http://localhost:3000","http://localhost:5173"]}'
+      LITELLM_URL: ${LITELLM_URL:-http://litellm:4000}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-sk-pathpilot-local-master-key}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    mem_limit: 512m
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    # Nginx serves Vite dist/ on container port 80 (mapped to host http://localhost:3000)
+    # and proxies /api/ requests to http://backend:8000/api/.
+    ports:
+      - "3000:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:80/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    mem_limit: 512m
+
+  # Optional local Ollama container. Enable with:
+  #   docker compose --profile local-ai up -d
+  # On 16 GB Windows hosts, running native host Ollama (via host.docker.internal:11434)
+  # with a small Q4_K_M model (e.g. llama3.2:1b or qwen2.5:3b) is recommended over WSL2.
+  ollama:
+    image: ollama/ollama:latest
+    profiles:
+      - local-ai
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    mem_limit: 3072m
+
+volumes:
+  pgdata:
+  ollama_data:

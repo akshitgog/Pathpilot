@@ -1,0 +1,38 @@
+# Git & environment secrets
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Python artifacts
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.venv
+**/venv
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+htmlcov
+.coverage
+
+# Node / Frontend artifacts
+**/node_modules
+**/dist
+**/dist-ssr
+**/.vite
+
+# Databases, logs & OS metadata
+*.db
+*.sqlite*
+*.log
+pgdata
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+prd.txt

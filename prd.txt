@@ -1,0 +1,1268 @@
+# PATHPILOT
+## Project Requirements Specification (PRS)
+
+**Project Title:** PathPilot – An Adaptive AI-Based Career and Learning Mentorship Platform for Undergraduate Students  
+**Document Type:** Project Requirements Specification (PRS)  
+**Version:** 1.0  
+**Status:** Proposed  
+**Date:** December 2026  
+**Project Domain:** Artificial Intelligence, Education Technology, Career Guidance  
+**Target Users:** Undergraduate engineering and computer science students
+
+---
+
+# 1. Introduction
+
+## 1.1 Purpose
+
+PathPilot is a personalized career and learning mentorship platform designed to guide undergraduate students throughout their college journey.
+
+Many students enter college without a clear understanding of programming, software development, data structures and algorithms, internships, hackathons, technical projects, competitive programming, resume preparation, or placement procedures.
+
+They often depend on scattered online resources, social media, seniors, and informal guidance. As a result, they may struggle to identify what to learn, when to learn it, which opportunities to pursue, and how to prepare for their desired career.
+
+PathPilot aims to address this problem by providing a structured, personalized, and adaptive roadmap that guides students from their current skill level towards their academic and professional goals.
+
+The platform acts as a digital mentor, helping students understand what they should do next, why it matters, and how it contributes to their long-term career objectives.
+
+## 1.2 Project Overview
+
+PathPilot will provide students with:
+
+- Personalized four-year B.Tech roadmaps.
+- Semester-wise and year-wise learning plans.
+- Programming and technical skill development guidance.
+- Data structures and algorithms preparation.
+- Software development and project recommendations.
+- Internship and hackathon preparation.
+- Competitive programming guidance.
+- Resume and portfolio development guidance.
+- Company-specific placement preparation.
+- Interview preparation and hiring-process information.
+- Progress tracking and milestone management.
+- Adaptive recommendations based on student performance and progress.
+
+Unlike a conventional course recommendation platform, PathPilot focuses on guiding students through the broader college-to-career journey.
+
+## 1.3 Problem Statement
+
+Undergraduate students frequently lack structured guidance regarding the skills, activities, and experiences required to become industry-ready.
+
+Existing resources are distributed across multiple platforms, making it difficult for students to create a coherent learning and career plan.
+
+Generic roadmaps often fail to consider differences in students' academic years, existing skills, career goals, available time, and learning progress.
+
+Students may also struggle to determine the correct order of activities. For example, a beginner may attempt advanced development or competitive programming without first understanding programming fundamentals.
+
+There is therefore a need for a centralized platform that provides personalized, semester-aware, prerequisite-based, and progress-adaptive career guidance.
+
+## 1.4 Project Objectives
+
+The primary objectives are:
+
+1. To provide personalized career roadmaps for undergraduate students.
+2. To divide long-term career goals into manageable semester-wise milestones.
+3. To identify skill gaps between a student's current abilities and target career requirements.
+4. To recommend relevant learning topics, resources, and practical activities.
+5. To guide students through programming, DSA, development, projects, internships, and placements.
+6. To track completed activities and identify pending milestones.
+7. To dynamically adjust recommendations according to student progress.
+8. To provide understandable explanations for recommendations.
+9. To help students make informed decisions about their technical and professional development.
+
+---
+
+# 2. Scope of the Project
+
+## 2.1 In-Scope Features
+
+The proposed system will include the following modules:
+
+1. User registration and authentication.
+2. Student profile creation.
+3. Career goal selection.
+4. Skill-level assessment.
+5. Personalized roadmap generation.
+6. Semester-wise learning plans.
+7. Skill-gap analysis.
+8. Learning resource recommendations.
+9. Project recommendations.
+10. DSA and competitive programming guidance.
+11. Internship and hackathon guidance.
+12. Placement and company preparation.
+13. Progress tracking.
+14. Adaptive recommendation engine.
+15. Dashboard and performance visualization.
+16. AI-based mentorship and guidance.
+
+## 2.2 Out-of-Scope Features
+
+The initial version will not include:
+
+- Guaranteed internship or job placement.
+- Direct recruitment or hiring services.
+- Automated job applications.
+- Conducting official university examinations.
+- Providing guaranteed company interview questions.
+- Replacing human teachers, placement officers, or professional mentors.
+- Providing paid courses or certifications directly.
+- Guaranteeing the accuracy of external opportunity listings.
+
+These features may be considered in future versions.
+
+## 2.3 Target Audience
+
+**Primary users:**
+
+- First-year engineering students with little or no programming experience.
+- Second-year students developing technical foundations.
+- Third-year students preparing for internships and placements.
+- Final-year students preparing for interviews and employment.
+
+**Secondary users:**
+
+- College mentors.
+- Faculty members.
+- Placement coordinators.
+- Administrators responsible for maintaining platform content.
+
+---
+
+# 3. User Roles
+
+## 3.1 Student
+
+The student is the primary user of PathPilot.
+
+Students can:
+
+- Create and manage their profiles.
+- Select career goals.
+- Complete skill assessments.
+- View personalized roadmaps.
+- Access learning recommendations.
+- Track progress.
+- Update completed activities.
+- Receive updated recommendations.
+- Explore internships, hackathons, and placement guidance.
+
+## 3.2 Administrator
+
+The administrator manages platform information and system operations.
+
+Responsibilities include:
+
+- Managing user accounts.
+- Maintaining learning resources.
+- Updating career roadmap information.
+- Managing project and opportunity information.
+- Reviewing recommendation content.
+- Monitoring system performance.
+
+## 3.3 Mentor (Optional Future Role)
+
+A mentor may:
+
+- Review student progress.
+- Provide feedback.
+- Suggest improvements.
+- Help students understand career pathways.
+- Support students who need additional guidance.
+
+---
+
+# 4. Functional Requirements
+
+Functional requirements describe what the system must do.
+
+## FR-01: User Registration and Authentication
+
+The system shall allow students to create accounts using valid registration details.
+
+The system shall:
+
+- Provide registration and login functionality.
+- Validate user credentials.
+- Support secure password storage.
+- Allow users to log out.
+- Maintain authenticated sessions.
+- Allow password recovery through a supported mechanism.
+
+**Acceptance criteria:**
+
+- A student can register using valid information.
+- Duplicate accounts are handled appropriately.
+- Invalid credentials are rejected.
+- Unauthenticated users cannot access protected student information.
+
+## FR-02: Student Profile Management
+
+The system shall collect information required to personalize recommendations.
+
+The profile may include:
+
+- Name.
+- Email address.
+- College and degree.
+- Branch or specialization.
+- Current academic year.
+- Current semester.
+- Programming experience.
+- Technical skills.
+- Areas of interest.
+- Career objectives.
+- Available learning time.
+- Preferred learning style.
+
+Students shall be able to update their profiles.
+
+**Acceptance criteria:**
+
+- Students can create and edit their profiles.
+- The system stores profile information.
+- Recommendations reflect updated profile information.
+
+## FR-03: Career Goal Selection
+
+The system shall allow students to select their intended career direction.
+
+Example career goals:
+
+- Software Development Engineer.
+- Full-Stack Developer.
+- Frontend Developer.
+- Backend Developer.
+- Data Analyst.
+- Data Scientist.
+- Machine Learning Engineer.
+- Cybersecurity Engineer.
+- Cloud or DevOps Engineer.
+
+Students may also explore multiple career options before selecting a primary goal.
+
+**Acceptance criteria:**
+
+- Students can select a career goal.
+- The system retrieves the relevant skill requirements.
+- Students can change their selected goal.
+- The roadmap can be regenerated when the goal changes.
+
+## FR-04: Initial Skill Assessment
+
+The system shall evaluate the student's current technical knowledge.
+
+The assessment may cover:
+
+- Programming fundamentals.
+- Data structures and algorithms.
+- Object-oriented programming.
+- Database management.
+- Web development.
+- Computer networks.
+- Operating systems.
+- Development tools.
+- Problem-solving ability.
+
+The assessment may use questionnaires, self-evaluation, and objective questions.
+
+**Acceptance criteria:**
+
+- Students can complete an assessment.
+- The system records assessment responses.
+- The system identifies areas of strength and weakness.
+- The assessment results contribute to roadmap generation.
+
+## FR-05: Personalized Roadmap Generation
+
+This is one of the core features of PathPilot.
+
+The system shall generate a learning and career roadmap based on:
+
+- Academic year and semester.
+- Selected career goal.
+- Current technical skills.
+- Assessment results.
+- Available learning time.
+- Completed milestones.
+- Pending requirements.
+
+The roadmap shall organize activities into:
+
+- Four academic years.
+- Eight semesters.
+- Monthly or weekly milestones where appropriate.
+- Individual learning tasks.
+
+Example roadmap:
+
+**First Year – Foundation Building**
+
+- Learn programming fundamentals.
+- Understand variables, loops, functions, and arrays.
+- Learn basic problem-solving.
+- Understand Git and GitHub.
+- Explore different technology domains.
+- Build small programming projects.
+
+**Second Year – Technical Development**
+
+- Study data structures and algorithms.
+- Learn object-oriented programming.
+- Understand DBMS, operating systems, and computer networks.
+- Begin web or application development.
+- Build practical projects.
+- Participate in coding contests.
+
+**Third Year – Industry Preparation**
+
+- Strengthen DSA and problem-solving.
+- Develop substantial projects.
+- Build a technical portfolio.
+- Participate in hackathons.
+- Apply for internships.
+- Practice technical interviews.
+- Prepare resumes.
+
+**Fourth Year – Placement Preparation**
+
+- Revise core computer science subjects.
+- Practice company-specific coding questions.
+- Prepare for aptitude assessments.
+- Practice technical and HR interviews.
+- Improve resume and project explanations.
+- Apply for suitable job opportunities.
+
+The roadmap must be adaptable rather than forcing every student to follow an identical schedule.
+
+**Acceptance criteria:**
+
+- A roadmap is generated after sufficient profile information is available.
+- Roadmap activities are relevant to the selected career goal.
+- Prerequisite skills appear before dependent advanced skills.
+- Students can view activities by semester.
+- Completed activities are reflected in roadmap progress.
+
+## FR-06: Skill-Gap Analysis
+
+The system shall compare a student's current skill level with the expected skill level for the selected career goal.
+
+For each skill, the system may maintain:
+
+- Required proficiency.
+- Current proficiency.
+- Skill gap.
+- Recommended improvement activities.
+
+Conceptual calculation:
+
+Skill Gap = Required Skill Level − Current Skill Level
+
+Negative gaps shall be treated as zero.
+
+The system shall prioritize important missing skills.
+
+**Acceptance criteria:**
+
+- Skill requirements are associated with career goals.
+- Current student skill information is considered.
+- Missing skills are identified.
+- Recommendations are generated for identified gaps.
+
+## FR-07: Learning Resource Recommendation
+
+The system shall recommend learning resources relevant to roadmap activities.
+
+Resource categories may include:
+
+- Documentation.
+- Online courses.
+- Video tutorials.
+- Articles.
+- Practice websites.
+- Official learning materials.
+- Technical books.
+
+Examples of external resources include:
+
+- GeeksforGeeks.
+- LeetCode.
+- HackerRank.
+- freeCodeCamp.
+- MDN Web Docs.
+- Official programming-language documentation.
+- GitHub learning resources.
+
+Recommendations shall consider:
+
+- Student skill level.
+- Selected topic.
+- Learning objective.
+- Prerequisite knowledge.
+- Resource relevance.
+
+**Acceptance criteria:**
+
+- Each learning recommendation is associated with a relevant topic.
+- Students can access the linked resource.
+- Beginner-level students are not directed exclusively to advanced material.
+
+## FR-08: Project Recommendation Module
+
+The system shall recommend practical projects based on the student's current skills and career goals.
+
+Project categories may include:
+
+- Beginner programming projects.
+- Web development projects.
+- Full-stack applications.
+- Database-based applications.
+- Data analysis projects.
+- Machine learning projects.
+- Open-source contributions.
+
+Each project recommendation should provide:
+
+- Project title.
+- Description.
+- Difficulty level.
+- Required skills.
+- Expected outcome.
+- Suggested technologies.
+- Learning objectives.
+
+**Acceptance criteria:**
+
+- Project recommendations match the student's current level.
+- Required skills are displayed.
+- Advanced projects identify prerequisite knowledge.
+- Students can mark projects as planned, in progress, or completed.
+
+## FR-09: DSA and Competitive Programming Guidance
+
+The system shall guide students through structured problem-solving preparation.
+
+Topics may include:
+
+- Arrays and strings.
+- Searching and sorting.
+- Linked lists.
+- Stacks and queues.
+- Recursion.
+- Trees and graphs.
+- Hashing.
+- Greedy algorithms.
+- Dynamic programming.
+
+The system may recommend external practice platforms and problem sets.
+
+**Acceptance criteria:**
+
+- DSA topics are presented in a logical sequence.
+- Topic completion can be tracked.
+- Students can access relevant practice resources.
+- Recommendations reflect the student's progress.
+
+## FR-10: Internship and Hackathon Guidance
+
+The system shall provide information and preparation guidance for internships and hackathons.
+
+The module may include:
+
+- Internship preparation checklists.
+- Required skills.
+- Resume preparation.
+- Application preparation.
+- Hackathon participation guidance.
+- Team collaboration guidance.
+- Project presentation tips.
+- Opportunity links where verified information is available.
+
+**Acceptance criteria:**
+
+- Students can view preparation guidance.
+- Relevant prerequisites are displayed.
+- Students can track preparation milestones.
+- External opportunities are clearly identified as external links.
+
+## FR-11: Placement and Company Preparation
+
+The system shall provide placement preparation guidance.
+
+The module may include:
+
+- Company profiles.
+- Eligibility information where available.
+- Hiring-process stages.
+- Aptitude preparation.
+- Coding assessment preparation.
+- Technical interview preparation.
+- HR interview preparation.
+- Frequently practiced topic categories.
+- Resume and portfolio guidance.
+
+Example companies may include Google, Microsoft, Amazon, Adobe, and other technology employers.
+
+Company information must be based on available, appropriately sourced data. The system shall not present historical hiring patterns as guaranteed future selection criteria.
+
+**Acceptance criteria:**
+
+- Students can select a company to explore.
+- Relevant preparation topics are displayed.
+- Hiring stages are identified as sourced, approximate, or subject to change.
+- Preparation activities can be tracked.
+
+## FR-12: Progress Tracking
+
+The system shall track student progress across roadmap activities.
+
+Each activity may have one of the following statuses:
+
+- Not Started.
+- In Progress.
+- Completed.
+- Needs Revision.
+
+The system shall display:
+
+- Overall roadmap progress.
+- Semester-wise progress.
+- Topic completion.
+- Project completion.
+- Skill development progress.
+- Pending milestones.
+
+**Acceptance criteria:**
+
+- Students can update task status.
+- Progress is saved.
+- Dashboard indicators update when progress changes.
+- Completed tasks remain visible in the student's history.
+
+## FR-13: Adaptive Recommendation Engine
+
+The system shall update recommendations based on changes in student progress and profile information.
+
+For example:
+
+If a student has not completed programming fundamentals, the system should recommend completing those fundamentals before starting advanced DSA.
+
+If a student completes a web development project, the system may recommend a more advanced project or internship preparation activity.
+
+The recommendation engine shall consider:
+
+- Current skill level.
+- Target skill level.
+- Academic stage.
+- Prerequisites.
+- Task completion.
+- Available time.
+- Career relevance.
+
+**Acceptance criteria:**
+
+- Recommendations respond to relevant profile and progress updates.
+- Incomplete prerequisites are identified.
+- Recommendations are not limited to a fixed, identical sequence for all students.
+- The system provides a reason for important recommendations.
+
+## FR-14: AI Mentorship Assistant
+
+The system may provide a conversational assistant that answers student questions about learning and career development.
+
+Example questions:
+
+- I am in my first year. What should I learn first?
+- I know basic Python. What should I do next?
+- How should I prepare for my first internship?
+- Which projects should I build for a backend developer role?
+- How should I prepare for technical interviews?
+
+The assistant should use the student's available profile, roadmap, and approved knowledge sources when answering.
+
+The assistant shall avoid presenting uncertain information as guaranteed facts.
+
+**Acceptance criteria:**
+
+- Students can submit questions.
+- Responses are relevant to the student's context.
+- The assistant can explain roadmap activities.
+- Unverified company or opportunity information is clearly qualified.
+
+## FR-15: Dashboard
+
+The system shall provide a centralized dashboard displaying the student's current learning and career status.
+
+The dashboard may display:
+
+- Welcome information.
+- Current academic year and semester.
+- Selected career goal.
+- Roadmap overview.
+- Overall progress.
+- Current priorities.
+- Pending tasks.
+- Recommended next actions.
+- Upcoming milestones.
+- Skill-gap indicators.
+
+**Acceptance criteria:**
+
+- Dashboard data reflects the authenticated student's information.
+- Progress indicators update after task changes.
+- Students can navigate to detailed modules.
+
+---
+
+# 5. Non-Functional Requirements
+
+## NFR-01: Performance
+
+- Common dashboard operations should respond within an acceptable time under normal operating conditions.
+- Roadmap generation should complete within a reasonable time.
+- Database queries should be optimized.
+- The system should avoid unnecessary repeated recommendation calculations.
+
+## NFR-02: Security
+
+- Passwords must be securely hashed.
+- Authentication must be implemented using secure practices.
+- User data must be protected from unauthorized access.
+- API endpoints must validate requests.
+- Sensitive information must not be exposed in application logs.
+- Access permissions must be enforced.
+
+## NFR-03: Usability
+
+- The interface should be simple and understandable.
+- Navigation should be consistent.
+- Technical information should be explained in beginner-friendly language.
+- Roadmaps should be easy to follow.
+- Progress indicators should be understandable.
+
+## NFR-04: Scalability
+
+- The architecture should support increasing numbers of students.
+- Modules should be designed for maintainability.
+- The database should support additional career paths and learning resources.
+- Recommendation logic should be extensible.
+
+## NFR-05: Reliability
+
+- Student progress should be stored consistently.
+- Failed operations should produce meaningful error messages.
+- The application should handle invalid inputs.
+- Data should be backed up according to deployment requirements.
+
+## NFR-06: Compatibility
+
+- The platform should support modern web browsers.
+- The interface should work on desktop, tablet, and mobile screens.
+- The frontend should use responsive layouts.
+
+## NFR-07: Maintainability
+
+- Code should be modular.
+- APIs should follow consistent conventions.
+- Database structures should be documented.
+- Recommendation rules should be configurable.
+- Application errors should be logged appropriately.
+
+## NFR-08: Explainability
+
+- Important recommendations should include a reason.
+- Skill gaps should be understandable.
+- Students should be able to identify which profile information influenced their roadmap.
+- The system should distinguish recommended actions from mandatory requirements.
+
+---
+
+# 6. Proposed System Architecture
+
+PathPilot will follow a modular client-server architecture.
+
+## 6.1 Frontend Layer
+
+**Proposed technologies:**
+
+- React.js
+- TypeScript
+- Tailwind CSS
+- Recharts
+
+Responsibilities:
+
+- User interface.
+- Authentication screens.
+- Student dashboard.
+- Profile management.
+- Roadmap visualization.
+- Progress tracking.
+- Resource and project displays.
+- Communication with backend APIs.
+
+## 6.2 Backend Layer
+
+**Proposed technology:** Python FastAPI
+
+Responsibilities:
+
+- User authentication.
+- Profile management.
+- Career goal management.
+- Roadmap generation.
+- Skill-gap calculation.
+- Recommendation processing.
+- Progress management.
+- AI assistant integration.
+- API communication.
+
+## 6.3 Database Layer
+
+**Proposed technology:** PostgreSQL
+
+The database will store:
+
+- User accounts.
+- Student profiles.
+- Career goals.
+- Skill definitions.
+- Skill assessments.
+- Career-skill mappings.
+- Roadmaps.
+- Roadmap activities.
+- Learning resources.
+- Project information.
+- Student progress.
+- Recommendation history.
+
+## 6.4 Recommendation Engine
+
+**Proposed technologies:**
+
+- Python.
+- Pandas.
+- NumPy.
+- Scikit-learn, if appropriate for later recommendation improvements.
+
+The initial recommendation engine should use transparent rule-based and content-based methods.
+
+Advanced machine learning may be introduced when sufficient reliable student interaction data is available.
+
+## 6.5 High-Level Architecture
+
+Student  
+↓  
+React Frontend  
+↓  
+FastAPI Backend  
+↓  
+Authentication and Profile Management  
+↓  
+Recommendation Engine  
+↓  
+Roadmap and Skill-Gap Processing  
+↓  
+PostgreSQL Database  
+↓  
+Personalized Recommendations and Dashboard
+
+---
+
+# 7. Proposed Database Design
+
+The following entities represent the initial logical database design.
+
+## 7.1 Users
+
+- user_id (Primary Key)
+- name
+- email
+- password_hash
+- created_at
+
+## 7.2 Student Profiles
+
+- profile_id (Primary Key)
+- user_id (Foreign Key)
+- college
+- degree
+- branch
+- academic_year
+- semester
+- career_goal
+- available_hours_per_week
+
+## 7.3 Skills
+
+- skill_id (Primary Key)
+- skill_name
+- category
+- description
+
+## 7.4 Student Skills
+
+- student_skill_id (Primary Key)
+- user_id (Foreign Key)
+- skill_id (Foreign Key)
+- proficiency_level
+- updated_at
+
+## 7.5 Career Paths
+
+- career_id (Primary Key)
+- career_name
+- description
+
+## 7.6 Career Skills
+
+- career_skill_id (Primary Key)
+- career_id (Foreign Key)
+- skill_id (Foreign Key)
+- required_level
+- priority
+
+## 7.7 Roadmaps
+
+- roadmap_id (Primary Key)
+- user_id (Foreign Key)
+- career_id (Foreign Key)
+- generated_at
+- version
+- status
+
+## 7.8 Roadmap Tasks
+
+- task_id (Primary Key)
+- roadmap_id (Foreign Key)
+- title
+- description
+- semester
+- category
+- difficulty
+- prerequisite_task_id
+- estimated_hours
+
+## 7.9 Student Progress
+
+- progress_id (Primary Key)
+- user_id (Foreign Key)
+- task_id (Foreign Key)
+- status
+- completion_date
+- notes
+
+## 7.10 Learning Resources
+
+- resource_id (Primary Key)
+- title
+- topic
+- resource_type
+- URL
+- difficulty_level
+
+## 7.11 Projects
+
+- project_id (Primary Key)
+- title
+- description
+- difficulty
+- required_skills
+- technology_stack
+
+This is a proposed logical schema. Final normalization, constraints, indexes, and relationship cardinalities should be defined during implementation.
+
+---
+
+# 8. Core System Workflow
+
+## 8.1 Student Onboarding
+
+1. Student visits PathPilot.
+2. Student creates an account.
+3. Student completes the profile.
+4. Student selects an academic year and semester.
+5. Student selects a career goal.
+6. Student completes the initial skill assessment.
+7. The system processes the information.
+8. The system generates a personalized roadmap.
+9. The student views the dashboard.
+
+## 8.2 Roadmap Generation
+
+1. Retrieve student profile.
+2. Retrieve selected career goal.
+3. Retrieve relevant career-skill requirements.
+4. Retrieve current skill information.
+5. Calculate skill gaps.
+6. Identify prerequisite relationships.
+7. Consider academic stage and available time.
+8. Prioritize suitable learning activities.
+9. Generate a semester-wise roadmap.
+10. Display the roadmap with explanations.
+
+## 8.3 Adaptive Update Workflow
+
+1. Student updates task progress.
+2. System saves the new progress status.
+3. System checks dependent tasks.
+4. System updates the student's skill and milestone status where justified.
+5. Recommendation engine evaluates pending activities.
+6. System identifies relevant next actions.
+7. Dashboard displays updated recommendations.
+
+A task marked complete should not automatically imply mastery of a skill. Skill proficiency should be updated through an assessment, evidence, or an explicitly defined evaluation method.
+
+---
+
+# 9. Recommendation Methodology
+
+The initial recommendation approach will prioritize transparency and implementation feasibility.
+
+## 9.1 Rule-Based Recommendation
+
+Rules will identify appropriate activities based on student information.
+
+Example:
+
+- If programming fundamentals are incomplete, recommend foundational programming activities.
+- If basic programming is established, recommend introductory DSA.
+- If web development fundamentals are completed, recommend a suitable practical project.
+- If a student is approaching internship season, recommend resume and application preparation.
+
+## 9.2 Skill-Gap Calculation
+
+For a skill \(s\):
+
+**Skill Gap(s) = max(0, Required Level(s) − Current Level(s))**
+
+Skill levels must use a consistent scale.
+
+## 9.3 Recommendation Prioritization
+
+Candidate activities may be prioritized using:
+
+**Priority Score = w1 × Career Relevance + w2 × Skill Gap + w3 × Prerequisite Importance + w4 × Academic Relevance + w5 × Time Feasibility**
+
+Where:
+
+- Career Relevance measures relevance to the student's goal.
+- Skill Gap measures the need for improvement.
+- Prerequisite Importance measures whether the activity unlocks later learning.
+- Academic Relevance considers the student's current semester.
+- Time Feasibility considers available study time.
+- The weights are configurable design parameters, not experimentally validated values.
+
+## 9.4 Recommendation Explanation
+
+Each recommendation should answer:
+
+- What should the student do?
+- Why is it recommended?
+- Which skill does it improve?
+- What prerequisites are needed?
+- What should the student do after completing it?
+
+Example:
+
+**Recommendation:** Learn arrays and strings.
+
+**Reason:** These topics provide the foundation for many common DSA problems and are useful preparation for technical coding assessments.
+
+**Next Step:** Practice beginner-level array and string problems before progressing to linked lists.
+
+---
+
+# 10. User Interface Requirements
+
+The proposed interface should contain the following pages.
+
+## 10.1 Landing Page
+
+- Project introduction.
+- Platform features.
+- How PathPilot works.
+- Registration and login options.
+
+## 10.2 Authentication Pages
+
+- Registration.
+- Login.
+- Password recovery.
+
+## 10.3 Onboarding Page
+
+- Academic details.
+- Career interests.
+- Existing skills.
+- Learning availability.
+- Initial assessment.
+
+## 10.4 Student Dashboard
+
+- Current academic stage.
+- Career goal.
+- Progress overview.
+- Recommended next actions.
+- Pending activities.
+- Upcoming milestones.
+
+## 10.5 Roadmap Page
+
+- Four-year roadmap.
+- Semester-wise breakdown.
+- Learning topics.
+- Prerequisites.
+- Project recommendations.
+- Task status.
+
+## 10.6 Skill Analysis Page
+
+- Current skill levels.
+- Required skill levels.
+- Identified skill gaps.
+- Recommended improvements.
+
+## 10.7 Projects and Resources Page
+
+- Learning resources.
+- Project recommendations.
+- Difficulty levels.
+- Technology requirements.
+- External links.
+
+## 10.8 Placement Preparation Page
+
+- Company information.
+- Hiring-process guidance.
+- DSA preparation.
+- Aptitude preparation.
+- Interview preparation.
+- Resume guidance.
+
+## 10.9 Progress Page
+
+- Completed activities.
+- Pending activities.
+- Progress charts.
+- Semester-wise achievements.
+- Learning history.
+
+---
+
+# 11. System Constraints
+
+The proposed system will operate under the following constraints:
+
+1. Recommendation quality depends on the accuracy of student-provided information and maintained career data.
+2. The initial system may use predefined career paths and skill mappings.
+3. External learning resources may change or become unavailable.
+4. Company hiring requirements can change over time.
+5. AI-generated responses may contain errors and should be grounded in approved information where possible.
+6. The system cannot guarantee employment or internship selection.
+7. Advanced personalized machine learning requires sufficient relevant data.
+8. The project must be implemented within available academic time and technical resources.
+
+---
+
+# 12. Assumptions and Dependencies
+
+## 12.1 Assumptions
+
+- Students have access to an internet-connected device.
+- Students provide reasonably accurate profile information.
+- Students update their progress periodically.
+- Career paths can be represented using structured skills and milestones.
+- Learning resources can be linked from reliable external platforms.
+- Students understand that recommendations are guidance rather than guaranteed outcomes.
+
+## 12.2 Dependencies
+
+- Frontend and backend frameworks.
+- Database availability.
+- External learning-resource websites.
+- Authentication infrastructure.
+- Optional AI model or API for conversational assistance.
+- Maintained career and skill information.
+
+---
+
+# 13. Testing Requirements
+
+The system should be evaluated through the following testing categories.
+
+## 13.1 Unit Testing
+
+Test individual components such as:
+
+- Skill-gap calculation.
+- Roadmap generation rules.
+- Recommendation prioritization.
+- Progress updates.
+- Profile validation.
+
+## 13.2 Integration Testing
+
+Verify interactions between:
+
+- Frontend and backend.
+- Backend and database.
+- Profile management and recommendation engine.
+- Roadmap generation and progress tracking.
+
+## 13.3 Functional Testing
+
+Verify that each functional requirement works as expected.
+
+## 13.4 Usability Testing
+
+Ask representative undergraduate students to complete common tasks and provide feedback on:
+
+- Ease of onboarding.
+- Roadmap clarity.
+- Recommendation usefulness.
+- Navigation.
+- Progress tracking.
+
+## 13.5 Recommendation Evaluation
+
+Potential evaluation measures include:
+
+- Relevance of recommendations.
+- Prerequisite correctness.
+- Roadmap completeness.
+- Perceived usefulness.
+- Student satisfaction.
+- Perceived feasibility of the suggested workload.
+
+Evaluation results must be collected from actual testing before making performance claims.
+
+---
+
+# 14. MVP and Development Priorities
+
+The initial implementation should focus on a manageable set of core features.
+
+## Phase 1: Foundation
+
+- User registration and login.
+- Student profile.
+- Career goal selection.
+- Initial skill assessment.
+- Structured skill database.
+
+## Phase 2: Core PathPilot Features
+
+- Four-year roadmap structure.
+- Semester-wise roadmap generation.
+- Skill-gap analysis.
+- Rule-based recommendations.
+- Learning resource recommendations.
+
+## Phase 3: Student Progress
+
+- Task status management.
+- Progress dashboard.
+- Project recommendations.
+- Adaptive roadmap updates.
+
+## Phase 4: Career Preparation
+
+- DSA preparation.
+- Internship guidance.
+- Hackathon guidance.
+- Resume preparation.
+- Company-specific placement guidance.
+
+## Phase 5: Advanced Features
+
+- AI mentorship assistant.
+- More advanced recommendation algorithms.
+- Personalized workload adjustment.
+- Mentor dashboard.
+- External opportunity integration.
+
+**MVP priority:** Phases 1–3. The remaining phases should be added after the core roadmap and adaptive progress workflow are functional.
+
+---
+
+# 15. Expected Outcomes
+
+The proposed PathPilot system is expected to:
+
+1. Provide students with a structured college-to-career roadmap.
+2. Reduce confusion about what to learn and when to learn it.
+3. Help students identify missing technical skills.
+4. Encourage practical learning through projects and activities.
+5. Improve visibility into internship and placement preparation.
+6. Enable students to monitor their learning progress.
+7. Provide recommendations that adapt to student progress.
+8. Offer a centralized source of career-development guidance.
+
+These are intended outcomes and should be evaluated through implementation and user testing.
+
+---
+
+# 16. Future Enhancements
+
+Possible future enhancements include:
+
+- AI-based conversational mentor with grounded responses.
+- Resume analysis and improvement suggestions.
+- GitHub portfolio analysis.
+- Coding-platform progress integration.
+- Internship and hackathon opportunity discovery.
+- Personalized weekly study schedules.
+- Mentor-student interaction.
+- Peer learning communities.
+- Calendar and deadline integration.
+- Advanced recommendation models.
+- Notifications for pending milestones.
+- Mobile application.
+
+---
+
+# 17. Risks and Mitigation
+
+| Risk | Mitigation |
+|---|---|
+| Incorrect student skill information | Use assessments and periodic updates |
+| Outdated company information | Maintain source dates and verification status |
+| Irrelevant recommendations | Use career relevance, prerequisites, and feedback |
+| Excessive roadmap workload | Consider available weekly learning time |
+| AI-generated misinformation | Ground responses in maintained information and show uncertainty |
+| Incomplete learning resources | Review links periodically |
+| Low student engagement | Use manageable milestones and visible progress |
+| Scope becoming too large | Prioritize the MVP and defer advanced features |
+
+---
+
+# 18. Acceptance Criteria for the Overall System
+
+The initial PathPilot release will be considered functionally acceptable when:
+
+1. Students can register and log in securely.
+2. Students can create and update their profiles.
+3. Students can select a career goal.
+4. Students can complete a skill assessment.
+5. The system can generate a relevant semester-wise roadmap.
+6. The system can identify skill gaps.
+7. The system can recommend relevant learning resources.
+8. Students can update task progress.
+9. The dashboard displays updated progress.
+10. The recommendation engine can adjust next actions based on progress.
+11. Recommendations provide understandable explanations.
+12. Core workflows pass functional and integration testing.
+
+---
+
+# 19. Conclusion
+
+PathPilot is proposed as an adaptive career and learning mentorship platform for undergraduate students.
+
+The system aims to connect academic learning, technical skill development, practical experience, internship preparation, and placement readiness within a structured four-year journey.
+
+Its central objective is to help students understand their current position, identify the skills and experiences they need, and determine the most relevant next steps towards their career goals.
+
+By combining semester-aware roadmaps, skill-gap analysis, prerequisite-based recommendations, progress tracking, and contextual mentorship, PathPilot aims to provide a more continuous and actionable guidance experience than a collection of disconnected learning resources.
+
+The first implementation should prioritize a reliable personalized roadmap and adaptive progress-management system. Advanced AI capabilities can be introduced incrementally after the core functionality has been established.
